@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TRACK MANAGER</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#080d12">
+</head>
+<body>
+
+<header>
+<h1>TRACK MANAGER</h1>
+<p>ATHLETE PERFORMANCE SYSTEM</p>
+</header>
+
+<main>
+<section id="homePage" class="page active">
+<h2>MY DASHBOARD</h2>
+
+<div class="pb-container">
+<div class="pb-card">
+<p>100M PERSONAL BEST</p>
+<strong id="pb100">未登録</strong>
+</div>
+<div class="pb-card">
+<p>200M PERSONAL BEST</p>
+<strong id="pb200">未登録</strong>
+</div>
+</div>
+
+<button id="editPB" class="main-button">自己ベストを登録・編集</button>
+
+<h2>MENU</h2>
+<div class="menu">
+<button data-page="meetPage">🏆 大会記録</button>
+<button data-page="practicePage">🏃 練習メニュー</button>
+<button data-page="analysisPage">📊 記録分析</button>
+<button data-page="profilePage">👤 プロフィール</button>
+</div>
+</section>
+
+<section id="meetPage" class="page">
+<h2>大会記録</h2>
+
+<form id="meetForm">
+<label>大会名</label>
+<input id="meetName" required placeholder="例：県高校総体">
+
+<label>開催日</label>
+<input id="meetDate" type="date" required>
+
+<label>種目</label>
+<select id="meetEvent">
+<option value="100m">100m</option>
+<option value="200m">200m</option>
+</select>
+
+<label>記録（秒）</label>
+<input id="meetTime" type="number" step="0.01" min="0" required placeholder="例：11.54">
+
+<label>風速</label>
+<input id="meetWind" placeholder="例：+1.2">
+
+<label>順位</label>
+<input id="meetRank" placeholder="例：3位">
+
+<button type="submit" class="main-button">大会記録を保存</button>
+</form>
+
+<h3>大会記録一覧</h3>
+<div id="meetList"></div>
+
+<button class="back-button" data-page="homePage">ホームに戻る</button>
+</section>
+
+<section id="practicePage" class="page">
+<h2>練習メニュー</h2>
+
+<form id="practiceForm">
+<label>日付</label>
+<input id="practiceDate" type="date" required>
+
+<label>練習内容</label>
+<textarea id="practiceText" required placeholder="例：30m加速走×5本"></textarea>
+
+<button type="submit" class="main-button">練習を保存</button>
+</form>
+
+<h3>練習履歴</h3>
+<div id="practiceList"></div>
+
+<button class="back-button" data-page="homePage">ホームに戻る</button>
+</section>
+
+<section id="analysisPage" class="page">
+<h2>記録分析</h2>
+<div class="analysis-card">
+<h3>100m ベスト記録</h3>
+<strong id="analysis100">未登録</strong>
+</div>
+<div class="analysis-card">
+<h3>200m ベスト記録</h3>
+<strong id="analysis200">未登録</strong>
+</div>
+<div class="analysis-card">
+<h3>大会出場数</h3>
+<strong id="meetCount">0</strong>
+</div>
+<button class="back-button" data-page="homePage">ホームに戻る</button>
+</section>
+
+<section id="profilePage" class="page">
+<h2>プロフィール</h2>
+
+<form id="profileForm">
+<label>名前</label>
+<input id="athleteName" placeholder="名前">
+
+<label>所属チーム</label>
+<input id="athleteTeam" placeholder="所属チーム">
+
+<label>専門種目</label>
+<input id="athleteEvent" placeholder="例：100m・200m">
+
+<button type="submit" class="main-button">プロフィールを保存</button>
+</form>
+
+<div id="profileDisplay"></div>
+
+<button class="back-button" data-page="homePage">ホームに戻る</button>
+</section>
+</main>
+
+<footer>
+TRACK MANAGER © 2026
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
